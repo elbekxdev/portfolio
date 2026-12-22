@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans Variable', 'Inter Variable', system-ui, sans-serif;
+  --color-lime: #c4f52f;
+  --color-violet: #5a22e6;
+  --color-ink: #121212;
+  --color-panel: #2a2a2a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    overflow-wrap: break-word;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring, var(--color-violet));
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-[2rem] p-6 sm:p-10;
+  }
+  /* qorong'i va binafsha fonda fokus halqasi lime rangda */
+  .on-dark {
+    --ring: var(--color-lime);
+  }
+  .on-light {
+    --ring: var(--color-violet);
+  }
+  .pill {
+    @apply inline-block rounded-md bg-lime px-2 text-sm font-bold text-ink;
+  }
+  .field {
+    @apply w-full rounded-xl border-2 border-zinc-300 bg-white px-4 py-3 text-sm text-ink placeholder:text-zinc-500 focus:border-violet;
+  }
+}
+
+/* Scroll-reveal: klass faqat JS tomonidan, ekrandan pastdagi bloklarga qo'yiladi. */
+.reveal-ready {
+  transition:
+    opacity 0.6s ease,
+    translate 0.6s ease;
+}
+.reveal-wait {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+dialog {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgb(18 18 18 / 0.75);
+  backdrop-filter: blur(4px);
+}
+dialog[open] {
+  animation: pop 0.22s ease-out;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@media print {
+  .reveal-wait {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
